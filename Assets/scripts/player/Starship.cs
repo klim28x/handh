@@ -1,0 +1,66 @@
+using UnityEngine;
+
+public class Starship : MonoBehaviour
+{
+    public float HP = 50f;
+    public float speed = 5f;
+    public float durationResistance = 2;
+    [Header("GUN")]
+    public float damage;
+    public float reload;
+    public float speedBullet;
+    [Header ("DASH")]
+    public float dashSpeedMultiple = 2f;
+    public float dashDuration = 0.5f;
+
+    private float maxHP;
+    private float timerResistance;
+
+    private void Awake()
+    {
+        maxHP = HP;
+        timerResistance = durationResistance;
+    }
+
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (timerResistance >= 0) timerResistance -= Time.deltaTime;
+        
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Barrier") && timerResistance <= 0)
+        {
+            //Debug.Log("Collision with: " + other.name);
+            TakeDamage(10);
+            timerResistance = durationResistance;
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        HP -= damage;
+        if (HP <= 0) Die();
+    }
+
+    public void Heal(float heal)
+    {
+        HP += heal;
+        if (HP > maxHP)
+        {
+            HP = maxHP;
+        }
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
+    }
+}

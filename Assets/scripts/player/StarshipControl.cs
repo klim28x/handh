@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class StarshipControl : MonoBehaviour
 {
     // movement parameters
-    [SerializeField] private float speed = 5.0f;
+    private float speed;
     private CharacterController controler;
     private Camera camera;
     private InputAction moveInput;
@@ -13,11 +13,18 @@ public class StarshipControl : MonoBehaviour
     private Vector2 oldDirection;
     public Vector3 moveDirectionForEngine;
     // dash parameters
-    [SerializeField] private float dashSpeedMupltiple = 2f;
-    [SerializeField] private float dashDuration = 0.5f;
+    private float dashSpeedMultiple;
+    private float dashDuration;
     private bool isDashing;
     private float dashTimer;
-    
+
+    private void Awake()
+    {
+        speed = gameObject.GetComponent<Starship>().speed;
+        dashSpeedMultiple = gameObject.GetComponent<Starship>().dashSpeedMultiple;
+        dashDuration = gameObject.GetComponent<Starship>().dashDuration;
+    }
+
     void Start()
     {
         controler = GetComponent<CharacterController>();
@@ -44,7 +51,7 @@ public class StarshipControl : MonoBehaviour
             directionMove = oldDirection;
         }
         Vector3 move = new Vector3(directionMove.x * speed, directionMove.y * speed, 0);
-        controler.Move(move * Time.deltaTime * dashSpeedMupltiple);
+        controler.Move(move * Time.deltaTime * dashSpeedMultiple);
         PositionLimit();
         moveDirectionForEngine = directionMove;
         miniRoation();
@@ -57,13 +64,13 @@ public class StarshipControl : MonoBehaviour
         if (dashTimer >= 0)
         {
             dashTimer -= Time.deltaTime;
-            dashSpeedMupltiple = 2;
+            dashSpeedMultiple = 2;
             isDashing = true;
         }
         else
         {
             isDashing = false;
-            dashSpeedMupltiple = 1;
+            dashSpeedMultiple = 1;
         }
     }
 

@@ -6,8 +6,8 @@ public class StarshipCollision : MonoBehaviour
     [SerializeField] private float durationResistance = 2f;
     private float timer;
     private bool isResistance;
-    
 
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,14 +35,5 @@ public class StarshipCollision : MonoBehaviour
         }
     }
     //check starship collision
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Barrier") && timer <= 0)
-        {
-            //Debug.Log("Collision with: " + other.name);
-            health--;
-            Debug.Log(health);
-            timer = durationResistance;
-        }
-    }
+    
 }
