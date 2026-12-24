@@ -48,6 +48,7 @@ public class Starship : MonoBehaviour
     {
         HP -= damage;
         if (HP <= 0) Die();
+        Debug.Log($"{HP}/{maxHP}");
     }
 
     public void Heal(float heal)

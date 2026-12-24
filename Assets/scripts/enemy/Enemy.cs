@@ -2,47 +2,63 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    private enum World {Hell, Heaven }
+    public float maxHp = 50f;
+    public float speed = 5f;//Maybe
+    [Header("Attack")]
+    [SerializeField] private GameObject attackMesh;
+    public float damage = 5f;
+    public float durationAttack = 3f;
+    public float reloadTime = 4f;
 
-    [SerializeField] float maxHp = 50f;
-    [SerializeField] float damage = 5f;
-    [SerializeField] float reloadTime = 5f;
-    [SerializeField] float speed = 5f;//Maybe
-    [SerializeField] World world;
+    private World world;
     private float hp ;
-    private float attackTimer ;
+    private float reloadTimer;
+    private float timerAttack;
+    private bool isAttack;
+    //private float zMain = 20 ;
 
-    void Awake()
-    {
-        hp = maxHp;
-    }
+    private GameObject attackContinou;
+    private Ray attackZone;
+    private int layerMask;
+    private RaycastHit hit;
 
     void Start()
     {
-        
+        hp = maxHp;
+        reloadTimer = reloadTime;
+
+        layerMask = ~(1 << LayerMask.NameToLayer("Bullet"));
     }
 
     void Update()
     {
+        //HP check
         if (hp <= 0) Die();
-    }
-
-
-    Vector3[,] MakeMainPoint()
-    {
-        Vector3[,] mainPoint= new Vector3[4,4];
-        float xStep = 2.83f ;
-        float yStep = 1.54f;
-        float z = 20;
-        for (int i = 1; i < 5; i++)
+        //Time attack
+        if (timerAttack > 0)
         {
-            for (int j = 1; j < 5; j++)
-            {
-                mainPoint[i-1,j-1] = new Vector3(xStep * j, yStep * i, z);
-            }
+            Attack();
+            timerAttack -= Time.deltaTime;
         }
-        return mainPoint;
+        else if (isAttack)
+        {
+            Destroy(attackContinou);
+        }
+        //Check reload
+        if (reloadTimer <= 0)
+        {
+            Attack();
+            AttackDetailing();
+            isAttack = true;
+            reloadTimer = reloadTime;
+            timerAttack = durationAttack;
+        }
+        else reloadTimer -= Time.deltaTime;
+
+        
     }
+
+
 
     public void TakeDamage(float damage)
     {
@@ -64,13 +80,22 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void Attack()//GARBAGE
+    public void Attack()
     {
-        if (attackTimer <= 0)
+        attackZone = new Ray(transform.position, Vector3.back);
+        if (Physics.SphereCast(attackZone, 1f,out hit , 25, layerMask))
         {
-            
+            GameObject obj = hit.collider.gameObject;
+            if (obj.CompareTag("Starship"))
+            {
+                obj.GetComponent<Starship>().TakeDamage(damage);
+            }
         }
-        
+    
+    }
+    void AttackDetailing()
+    {
+        attackContinou = Instantiate(attackMesh, new Vector3(transform.position.x, transform.position.y, transform.position.z - 12), Quaternion.Euler(90, 0, 0), transform);
     }
 
 }

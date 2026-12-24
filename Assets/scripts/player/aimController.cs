@@ -28,7 +28,7 @@ public class aimController : MonoBehaviour
     else if (isStarship)
         {
             Vector3 position = starship.transform.position;
-            position.z = 10;
+            position.z = 20;
             transform.position = position;
         }
         

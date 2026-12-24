@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StarshipShooting
   bullet: {fileID: 5496869109205149623, guid: 7ce3f0b17e80d2344984572730bf99e8, type: 3}
   starship: {fileID: 919132148304882110}
+  beamMaterial: {fileID: 2100000, guid: 76057ffd900178e44a7506265fc5be49, type: 2}
 --- !u!1 &330346472
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,7 +595,6 @@ MonoBehaviour:
   damage: 5
   reloadTime: 5
   speed: 5
-  world: 0
 --- !u!65 &515348249
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -641,7 +641,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 76057ffd900178e44a7506265fc5be49, type: 2}
+  - {fileID: 2100000, guid: 52cd791558cd2d54dacf2358cabc223b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -682,7 +682,7 @@ Transform:
   m_GameObject: {fileID: 515348247}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.75309, y: -0, z: 30}
+  m_LocalPosition: {x: -3.75309, y: -0, z: 20}
   m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -695,7 +695,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 515348247}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 079804844d3855e4aad00590a8bd5b70, type: 3}
   m_Name: 
@@ -704,7 +704,6 @@ MonoBehaviour:
   damage: 5
   reloadTime: 5
   speed: 5
-  world: 0
 --- !u!54 &515348254
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -731,7 +730,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 126
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!1 &707449866
 GameObject:
   m_ObjectHideFlags: 0
@@ -1259,6 +1258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StarshipShooting
   bullet: {fileID: 5496869109205149623, guid: 7ce3f0b17e80d2344984572730bf99e8, type: 3}
   starship: {fileID: 919132148304882110}
+  beamMaterial: {fileID: 2100000, guid: 76057ffd900178e44a7506265fc5be49, type: 2}
 --- !u!114 &1431803118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1273,8 +1273,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StarshipCollision
   health: 10
   durationResistance: 2
-  timer: 0
-  isResistance: 0
 --- !u!114 &1431803119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1302,6 +1300,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StarshipShooting
   bullet: {fileID: 5496869109205149623, guid: 7ce3f0b17e80d2344984572730bf99e8, type: 3}
   starship: {fileID: 0}
+  beamMaterial: {fileID: 0}
 --- !u!54 &1431803121
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1691,7 +1690,7 @@ MonoBehaviour:
   durationResistance: 2
   damage: 5
   reload: 0
-  speedBullet: 100
+  speedBullet: 200
   dashSpeedMultiple: 2
   dashDuration: 0.3
 --- !u!33 &1003060155004721333

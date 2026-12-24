@@ -1,25 +1,46 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class gameController : MonoBehaviour
+public class GameController : MonoBehaviour
 {
-    [SerializeField] private float winTime = 60f;
-    private float timer = 0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private World world;
+    [SerializeField] private Light light;
+    private InputAction switchH;
+   
     void Start()
     {
-        
+        switchH = InputSystem.actions.FindAction("switchH");
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
-        if (timer >= winTime)
+        if(world == World.Hell)
         {
-            Debug.Log("Win!!!!!");
+            ColorUtility.TryParseHtmlString("#8E1523", out Color color);
+            Camera.main.backgroundColor = color;
+
+            light.intensity = 0.8f;
+            light.color = color;
         }
-        else
+
+        if(world == World.Heaven)
         {
-            timer += Time.deltaTime;
+            ColorUtility.TryParseHtmlString("#8CC0EB", out Color color);
+            Camera.main.backgroundColor = color;
+
+            light.intensity = 1.5f;
+            light.color = color;
+        }
+
+        if (switchH.WasPressedThisFrame())
+        {
+            if (world == World.Hell) world = World.Heaven;
+            else world = World.Hell;
+
+
         }
     }
 }
+
+public enum World { Hell, Heaven };
