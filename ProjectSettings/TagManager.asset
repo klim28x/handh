@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Barrier
   - Enemy
+  - Starship
+  - Coin
   layers:
   - Default
   - TransparentFX

@@ -6,7 +6,8 @@ public class engineRotation : MonoBehaviour
     [SerializeField] private float speedRotation = 3f;
     private StarshipControl starshipCtrl;
     private Vector3 starshipDirection;
-    
+    private Quaternion targetRotation;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,9 +18,22 @@ public class engineRotation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-        starshipDirection = starshipCtrl.moveDirectionForEngine;
-        Quaternion rotation = Quaternion.Euler(new Vector3(starshipDirection.y * -15, starshipDirection.x * 20, 0));
-        transform.rotation = Quaternion.Slerp(transform.rotation, rotation ,speedRotation * Time.deltaTime);
+        if (!starshipCtrl.IsDashing())
+        {
+            starshipDirection = starshipCtrl.moveDirectionForEngine;
+
+            targetRotation = Quaternion.Euler(
+                starshipDirection.y * -15,
+                starshipDirection.x * 20,
+                0
+            );
+        }
+
+        transform.localRotation = Quaternion.Slerp(
+            transform.localRotation,
+            targetRotation,
+            speedRotation * Time.deltaTime
+        );
+
     }
 }

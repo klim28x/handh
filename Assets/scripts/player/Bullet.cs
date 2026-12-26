@@ -6,8 +6,10 @@ public class Bullet : MonoBehaviour
     private float speed;
     private float damage;
     private Starship starship;
+    private GameController gc;
     private Rigidbody rigidbody;
     int layerMask;
+
 
     private void Awake()
     {
@@ -16,6 +18,7 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
+        GetComponent<SwitchColor>().gc = gc;
         rigidbody = GetComponent<Rigidbody>();
         speed = starship.speedBullet;
         damage = starship.damage;
@@ -45,15 +48,21 @@ public class Bullet : MonoBehaviour
                 obj.GetComponent<Enemy>().TakeDamage(damage);
                 Destroy(gameObject);
             }
+            else if (obj.CompareTag("Coin"))
+            {
+                obj.GetComponent<Coin>().Die();
+                Destroy(gameObject);
+            }
         }
         rigidbody.MovePosition(futurePosition);
     }
 
     
 
-    public void Initialize(Starship ship)
+    public void Initialize(Starship ship, GameController Gc)
     {
         starship = ship;
+        gc = Gc;
     }
 }
 

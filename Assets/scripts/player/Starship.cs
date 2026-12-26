@@ -11,11 +11,13 @@ public class Starship : MonoBehaviour
     public float speedBullet;
     [Header ("DASH")]
     public float dashSpeedMultiple = 2f;
+    public float nowDashSpeedMultiple = 2f;
     public float dashDuration = 0.5f;
+    public float dashReload = 2f;
 
     private float maxHP;
     private float timerResistance;
-
+    
     private void Awake()
     {
         maxHP = HP;
@@ -46,9 +48,15 @@ public class Starship : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        HP -= damage;
-        if (HP <= 0) Die();
-        Debug.Log($"{HP}/{maxHP}");
+        if(timerResistance <= 0)
+        {
+            timerResistance = durationResistance;
+            HP -= damage;
+            if (HP <= 0) Die();
+            Debug.Log($"{HP}/{maxHP}");
+        }
+        
+
     }
 
     public void Heal(float heal)
