@@ -22,7 +22,7 @@ public class SwitchColor : MonoBehaviour
                 Light light = GetComponent<Light>();
                 light.color = color;
                 light.intensity = 2;
-                
+
             }
             else if (GetComponent<StarshipShooting>() != null)
             {
@@ -38,8 +38,17 @@ public class SwitchColor : MonoBehaviour
                 Light light = GetComponentInChildren<Light>();
                 obj.material.SetColor("_EmissionColor", color);
                 light.color = color;
-                
+            }
+            else if (GetComponent<Enemy>() != null)
+            {
+                ColorUtility.TryParseHtmlString("#BC2218", out Color color);
 
+                Light[] lights = GetComponentsInChildren<Light>();
+                foreach (Light light in lights)
+                {
+                    light.color = color;
+                    light.intensity = 2;
+                }
             }
         }
         else
@@ -65,7 +74,16 @@ public class SwitchColor : MonoBehaviour
                 Light light = GetComponentInChildren<Light>();
                 obj.material.SetColor("_EmissionColor", color);
                 light.color = color;
-
+            }
+            else if (GetComponent<Enemy>() != null)
+            {
+                ColorUtility.TryParseHtmlString("#147CB4", out Color color);
+                Light[] lights = GetComponentsInChildren<Light>();
+                foreach (Light light in lights)
+                {
+                    light.color = color;
+                    light.intensity = 2;
+                }
             }
         }
 

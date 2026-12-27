@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98ac2fcb464162f4a8073dfeac646d40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::barrierMovement
-  speed: 70
+  speed: 40
 --- !u!114 &1838204778763523023
 MonoBehaviour:
   m_ObjectHideFlags: 0

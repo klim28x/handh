@@ -107,7 +107,7 @@ public class StarshipControl : MonoBehaviour
 
 
         position.x = Mathf.Clamp(position.x, leftLimit.x + 2, rightLimit.x - 2);
-        position.y = Mathf.Clamp(position.y, leftLimit.y + 1, rightLimit.y - 1);
+        position.y = Mathf.Clamp(position.y, leftLimit.y + 1, rightLimit.y - 1f);
         position.z = 0;
         transform.position = position;
         //Debug.Log("1,1:" + rightLimit);

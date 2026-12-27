@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -10,24 +11,43 @@ public class Enemy : MonoBehaviour
     public float durationAttack = 3f;
     public float reloadTime = 4f;
 
-    private World world;
-    private float hp ;
+    public GameController gc;
+    private float hp;
     private float reloadTimer;
     private float timerAttack;
     private bool isAttack;
     //private float zMain = 20 ;
 
     private GameObject attackContinou;
+    [Header("Shaking")]
+    [SerializeField] private float freqency = 0.2f;
+    [SerializeField] private float amplitude = 0.1f;
     private Ray attackZone;
     private int layerMask;
     private RaycastHit hit;
+    private Vector3 startPostion;
+    private float seedX;
+    private float seedY;
+
+    [Header("Movement")]
+    public bool isMoveEnemy = true;
+    public bool isVerticalMove = true;
+
+    // SpawnEffect
+    private bool isSpawn = false;
+    private GameObject warningObject;
 
     void Start()
     {
+        startPostion = transform.position;
         hp = maxHp;
-        reloadTimer = reloadTime;
+        reloadTimer = 1.5f;
 
         layerMask = ~(1 << LayerMask.NameToLayer("Bullet"));
+
+        seedX = Random.Range(0f, 100f);
+        seedY = Random.Range(0f, 100f);
+        Debug.Log($"{seedX}{seedY}");
     }
 
     void Update()
@@ -47,6 +67,7 @@ public class Enemy : MonoBehaviour
         //Check reload
         if (reloadTimer <= 0)
         {
+            isSpawn = false;
             Attack();
             AttackDetailing();
             isAttack = true;
@@ -55,10 +76,23 @@ public class Enemy : MonoBehaviour
         }
         else reloadTimer -= Time.deltaTime;
 
-        
+        // SpawnEffect
+        if (reloadTimer <= 1f && reloadTimer > 0f && !isSpawn)
+        {
+            StartCoroutine(SpawnEffect());
+        }
+
+        if (isMoveEnemy)
+        {
+            EnemyMove(0, 0);
+        }
+        else
+        {
+            float x = (Mathf.PerlinNoise(Time.time * freqency + seedX, 0) - 0.5f) * 2;
+            float y = (Mathf.PerlinNoise(0, Time.time * freqency + seedY) - 0.5f) * 2;
+            transform.position = startPostion + new Vector3(x, y, 0) * amplitude;
+        }
     }
-
-
 
     public void TakeDamage(float damage)
     {
@@ -83,7 +117,7 @@ public class Enemy : MonoBehaviour
     public void Attack()
     {
         attackZone = new Ray(transform.position, Vector3.back);
-        if (Physics.SphereCast(attackZone, 1f,out hit , 25, layerMask))
+        if (Physics.SphereCast(attackZone, 1f, out hit, 25, layerMask))
         {
             GameObject obj = hit.collider.gameObject;
             if (obj.CompareTag("Starship"))
@@ -91,20 +125,64 @@ public class Enemy : MonoBehaviour
                 obj.GetComponent<Starship>().TakeDamage(damage);
             }
         }
-    
+
     }
     void AttackDetailing()
     {
         attackContinou = Instantiate(attackMesh, new Vector3(transform.position.x, transform.position.y, transform.position.z - 12), Quaternion.Euler(90, 0, 0), transform);
-
     }
 
+    // SpawnEffect
+    IEnumerator SpawnEffect()
+    {
+        isSpawn = true;
+
+        warningObject = Instantiate(
+            attackMesh,
+            new Vector3(transform.position.x, transform.position.y, transform.position.z - 12),
+            Quaternion.Euler(90, 0, 0),
+            transform
+        );
+
+        yield return new WaitForSeconds(0.3f);
+
+        if (warningObject != null)
+            Destroy(warningObject);
+    }
+
+    void EnemyMove(float xPos, float yPos)
+    {
+        if (isVerticalMove)
+        {
+            Vector3 direction = Vector3.up;
+            Vector3 position = transform.position;
+            position.y = Mathf.Clamp(transform.position.y, 1.38f * -2, 1.38f * 2);
+            if (position.y == 1.38f * 2) speed = -speed;
+            if (position.y == 1.38f * -2) speed = -speed;
+            Vector3 movePosition = direction * speed * Time.deltaTime;
+            position += movePosition;
+            transform.position = position;
+        }
+        else
+        {
+            Vector3 direction = Vector3.left;
+            Vector3 position = transform.position;
+            position.y = Mathf.Clamp(transform.position.y, 1.38f * -2, 1.38f * 2);
+            if (position.x >= 2.46 * 2) speed = -speed;
+            if (position.x <= 2.46f * -2) speed = -speed;
+            Vector3 movePosition = direction * speed * Time.deltaTime;
+            transform.position += movePosition;
+
+
+        }
+    }
 }
+
 //private Vector3 spawnPoint;
-    // =
-    //{
-    //    { },
-    //    { },
-    //    { },
-    //    { }
-    //}
+// =
+//{
+//    { },
+//    { },
+//    { },
+//    { }
+//}

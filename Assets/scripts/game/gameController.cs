@@ -59,7 +59,7 @@ public class GameController : MonoBehaviour
             light.intensity = 0.8f;
             light.color = color;
         }
-        //Heavren
+        //Heaven
         if(world == World.Heaven)
         {
             ColorUtility.TryParseHtmlString("#010013", out Color color);
@@ -85,7 +85,7 @@ public class GameController : MonoBehaviour
         //Asteroid
         if(timerAsteroid <= 0)
         {
-            spawnAsteroids();
+                spawnAsteroids();
             timerAsteroid = reloadAsteroid;
         }
         else
@@ -130,11 +130,36 @@ public class GameController : MonoBehaviour
             {
                 if (patterns[num, i, j] == 1)
                 {
-                    patternSquad.Add(Spawn(objs[0], netPoints[i, j]));
+                    GameObject obj = Spawn(objs[0], netPoints[i, j]);
+                    obj.GetComponent<SwitchColor>().gc = GetComponent<GameController>();
+                    patternSquad.Add(obj);
                 }
             }
         }
-        return patternSquad;
+        //----------------------------------
+        for (int i = 0; i < 5; i++)
+        { 
+            int posMove = Random.Range(0, 5);
+            while (posMove == 2)
+            {
+                posMove = Random.Range(0, 5);
+            }
+            if (patterns[num,0,i] == 2)
+            {
+                GameObject obj = Spawn(objs[1], netPoints[posMove, i]);
+                obj.GetComponent<SwitchColor>().gc = GetComponent<GameController>();
+                patternSquad.Add(obj);
+            }
+        }
+        //-----------------------------------------
+        Debug.Log(
+    $"{patterns[num, 0, 0]} {patterns[num, 0, 1]} {patterns[num, 0, 2]} {patterns[num, 0, 3]} {patterns[num, 0, 4]}\n" +
+    $"{patterns[num, 1, 0]} {patterns[num, 1, 1]} {patterns[num, 1, 2]} {patterns[num, 1, 3]} {patterns[num, 1, 4]}\n" +
+    $"{patterns[num, 2, 0]} {patterns[num, 2, 1]} {patterns[num, 2, 2]} {patterns[num, 2, 3]} {patterns[num, 2, 4]}\n" +
+    $"{patterns[num, 3, 0]} {patterns[num, 3, 1]} {patterns[num, 3, 2]} {patterns[num, 3, 3]} {patterns[num, 3, 4]}\n" +
+    $"{patterns[num, 4, 0]} {patterns[num, 4, 1]} {patterns[num, 4, 2]} {patterns[num, 4, 3]} {patterns[num, 4, 4]}"
+);
+        return patternSquad;    
     }
         //Generate wave order
         int[] waveGenerator()
@@ -169,22 +194,26 @@ public class GameController : MonoBehaviour
     {
         int[] position = GeneratePosNet();
         GameObject asteroid = Spawn(objs[3], new Vector3(position[0] * 2.46f, position[1] * 1.38f, 100f));
-        asteroidOnScene[position[1] + 2, position[0] + 2] = asteroidOnScene[position[1] + 2, position[0] + 2] == null ? asteroid : null ;
+        asteroidOnScene[position[0] + 2, position[1] + 2] = asteroidOnScene[position[1] + 2, position[0] + 2] == null ? asteroid : null ;
     }
 
     void spawnAsteroids()
     {
         {
-            int quanity = Random.Range(1, 5);
+            int quanity = Random.Range(1, 3);
             for (int i = 0; i < quanity; i++)
             {
                 int[] position = GeneratePosNet();
-                //if (patterns[waveOrder[waveCounter - 1], position[1] + 2, position[0] + 2] == 0)
-                
+                Collider[] colliders = Physics.OverlapSphere(new Vector3(position[0] * 2.46f, position[1] * 1.38f, 7.5f), 0.5f);
+                if (colliders.Length == 0 && asteroidOnScene[position[1] + 2, position[0] + 2] == null)
+                {
                     GameObject asteroid = Spawn(objs[3], new Vector3(position[0] * 2.46f, position[1] * 1.38f, 100f));
                     asteroidOnScene[position[1] + 2, position[0] + 2] = asteroidOnScene[position[1] + 2, position[0] + 2] == null ? asteroid : null;//wrong working
-                
-                
+
+                }
+
+
+
 
             }
             
