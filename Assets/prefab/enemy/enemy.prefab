@@ -12295,12 +12295,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 079804844d3855e4aad00590a8bd5b70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  maxHp: 50
+  maxHp: 30
   speed: 2
   attackMesh: {fileID: 2994738633063028738, guid: 5d5b928ecbf27b54da6cb384eef87f1d, type: 3}
   damage: 5
-  durationAttack: 2
-  reloadTime: 4
+  durationAttack: 100000
+  reloadTime: 10000
+  world: 0
   gc: {fileID: 0}
   freqency: 0.4
   amplitude: 0.15

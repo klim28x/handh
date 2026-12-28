@@ -14,7 +14,7 @@ public class SwitchColor : MonoBehaviour
     void Update()
     {
 
-        if (gc.world == World.Hell)
+            if (gc.world == World.Hell)
         {
             if (GetComponent<Light>() != null)
             {
@@ -39,17 +39,9 @@ public class SwitchColor : MonoBehaviour
                 obj.material.SetColor("_EmissionColor", color);
                 light.color = color;
             }
-            else if (GetComponent<Enemy>() != null)
-            {
-                ColorUtility.TryParseHtmlString("#BC2218", out Color color);
-
-                Light[] lights = GetComponentsInChildren<Light>();
-                foreach (Light light in lights)
-                {
-                    light.color = color;
-                    light.intensity = 2;
-                }
-            }
+            
+            
+          
         }
         else
         {
@@ -75,7 +67,24 @@ public class SwitchColor : MonoBehaviour
                 obj.material.SetColor("_EmissionColor", color);
                 light.color = color;
             }
-            else if (GetComponent<Enemy>() != null)
+            
+
+        }
+
+        if(GetComponent<Enemy>() != null)
+        {
+            if(GetComponent<Enemy>().world == World.Hell)
+            {
+                ColorUtility.TryParseHtmlString("#BC2218", out Color color);
+
+                Light[] lights = GetComponentsInChildren<Light>();
+                foreach (Light light in lights)
+                {
+                    light.color = color;
+                    light.intensity = 2;
+                }
+            }
+            else
             {
                 ColorUtility.TryParseHtmlString("#147CB4", out Color color);
                 Light[] lights = GetComponentsInChildren<Light>();
@@ -86,6 +95,20 @@ public class SwitchColor : MonoBehaviour
                 }
             }
         }
-
+        if (CompareTag("Laser"))
+        {
+            if (gc.world == World.Hell)
+            {
+                ColorUtility.TryParseHtmlString("#BC2218", out Color color);
+                Renderer obj = GetComponent<Renderer>();
+                obj.material.SetColor("_EmissionColor", color);
+            }
+            else
+            {
+                ColorUtility.TryParseHtmlString("#147CB4", out Color color);
+                Renderer obj = GetComponent<Renderer>();
+                obj.material.SetColor("_BaseColor", color);
+            }
+        }
     }
 }

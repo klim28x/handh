@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class Starship : MonoBehaviour
 {
+    public World world;
     public float HP = 50f;
     public float speed = 5f;
     public float durationResistance = 2;
+    public GameController gc;
     [Header("GUN")]
     public float damage;
     public float reload;
@@ -17,6 +19,7 @@ public class Starship : MonoBehaviour
 
     private float maxHP;
     private float timerResistance;
+    
     
     private void Awake()
     {
@@ -32,6 +35,8 @@ public class Starship : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        world = gc.world;
+
         if (timerResistance >= 0) timerResistance -= Time.deltaTime;
         
     }

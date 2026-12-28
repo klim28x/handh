@@ -85,7 +85,7 @@ public class GameController : MonoBehaviour
         //Asteroid
         if(timerAsteroid <= 0)
         {
-                spawnAsteroids();
+                 spawnAsteroids();
             timerAsteroid = reloadAsteroid;
         }
         else
@@ -132,6 +132,7 @@ public class GameController : MonoBehaviour
                 {
                     GameObject obj = Spawn(objs[0], netPoints[i, j]);
                     obj.GetComponent<SwitchColor>().gc = GetComponent<GameController>();
+                    obj.GetComponent<Enemy>().gc = GetComponent<GameController>();
                     patternSquad.Add(obj);
                 }
             }
@@ -148,6 +149,7 @@ public class GameController : MonoBehaviour
             {
                 GameObject obj = Spawn(objs[1], netPoints[posMove, i]);
                 obj.GetComponent<SwitchColor>().gc = GetComponent<GameController>();
+                obj.GetComponent<Enemy>().gc = GetComponent<GameController>();
                 patternSquad.Add(obj);
             }
         }

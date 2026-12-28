@@ -25,7 +25,7 @@ public class NetPatterns : MonoBehaviour
             {
                 for (int k = 0; k < 5; k++)
                 {
-                    int flag = Random.Range(0, 101);
+                    int flag = Random.Range(0, 30);
                     patterns[i, j, k] = flag <= 30 + modifier && k != 2 ? 1 : 0;
 
                 }

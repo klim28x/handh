@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1344069970174905366, guid: 9cb7c4dec2bb1954b877e071d31df0cf, type: 3}
       propertyPath: reloadTime
-      value: 20
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 1344069970174905366, guid: 9cb7c4dec2bb1954b877e071d31df0cf, type: 3}
       propertyPath: isMoveEnemy
@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1344069970174905366, guid: 9cb7c4dec2bb1954b877e071d31df0cf, type: 3}
       propertyPath: durationAttack
-      value: 15
+      value: 10000000
       objectReference: {fileID: 0}
     - target: {fileID: 1344069970174905366, guid: 9cb7c4dec2bb1954b877e071d31df0cf, type: 3}
       propertyPath: isVerticalMove

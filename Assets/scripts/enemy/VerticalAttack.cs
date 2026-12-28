@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class VerticalAttack : MonoBehaviour
     [SerializeField] private float damage = 10f;
     [SerializeField] private float pos;
     [SerializeField] private GameObject attack;
+    [SerializeField] private GameController gc;
+    [SerializeField] private GameObject ship;
 
     private float reloadTimer;
     private float timerAttack;
@@ -19,6 +22,8 @@ public class VerticalAttack : MonoBehaviour
     private GameObject warningObject;
     private GameObject attackObject;
 
+    private World world;
+
     void Start()
     {
         reloadTimer = reload;
@@ -29,19 +34,17 @@ public class VerticalAttack : MonoBehaviour
     {
         reloadTimer -= Time.deltaTime;
 
-        // Предупреждение перед атакой
+   
         if (reloadTimer <= 1f && reloadTimer > 0f && !isSpawn)
         {
             StartCoroutine(SpawnEffect());
         }
 
-        // Начало атаки
         if (reloadTimer <= 0f)
         {
             StartAttack();
         }
 
-        // Продолжительность атаки
         if (isAttack)
         {
             timerAttack -= Time.deltaTime;
@@ -62,19 +65,23 @@ public class VerticalAttack : MonoBehaviour
 
     void GeneratePos()
     {
-        pos = Random.Range(-1, 2) * 2f;
+        pos = ship.transform.position.y;
+        //pos = UnityEngine.Random.Range(-1, 2) * 2f;
     }
 
     void StartAttack()
     {
+        
+        world = ship.GetComponent<Starship>().world;
         Attack();
         attackObject = Instantiate(
             attack,
             new Vector3(-5, pos, 0),
             Quaternion.Euler(0, 0, 90)
         );
-
-        isAttack = true;
+        attackObject.GetComponent<SwitchColor>().gc = gc;
+    
+    isAttack = true;
         timerAttack = durationAttack;
         damageTimer = 0.2f;
 
@@ -94,7 +101,7 @@ public class VerticalAttack : MonoBehaviour
             {
                 Starship ship = obj.GetComponent<Starship>();
 
-                if (ship != null)
+                if (ship != null && world == ship.world)
                     ship.TakeDamage(damage);
             }
         }
@@ -113,13 +120,14 @@ public class VerticalAttack : MonoBehaviour
     IEnumerator SpawnEffect()
     {
         isSpawn = true;
-
+        GeneratePos();
         warningObject = Instantiate(
             attack,
             new Vector3(-5, pos, 0),
             Quaternion.Euler(0, 0, 90)
         );
-
+        warningObject.GetComponent<SwitchColor>().gc = gc;
+    
         yield return new WaitForSeconds(0.4f);
 
         if (warningObject != null)

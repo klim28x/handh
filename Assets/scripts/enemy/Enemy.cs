@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ public class Enemy : MonoBehaviour
     public float damage = 5f;
     public float durationAttack = 3f;
     public float reloadTime = 4f;
+    public World world;
+    private bool flagAttack;
 
     public GameController gc;
     private float hp;
@@ -39,6 +42,15 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
+        if (Random.Range(0, 2) == 0)
+        {
+            world = World.Hell;
+        }
+        else
+        {
+            world = World.Heaven;
+        }
+
         startPostion = transform.position;
         hp = maxHp;
         reloadTimer = 1.5f;
@@ -52,35 +64,67 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
+        flagAttack = gc.world == world ? true : false;
+
         //HP check
         if (hp <= 0) Die();
+
         //Time attack
-        if (timerAttack > 0)
+        if (flagAttack)
         {
-            Attack();
-            timerAttack -= Time.deltaTime;
+            if (timerAttack > 0)
+            {
+                Attack();
+                timerAttack -= Time.deltaTime;
+            }
+            else if (isAttack)
+            {
+                if (attackContinou != null)
+                    Destroy(attackContinou);
+
+                isAttack = false;
+            }
+
+            //Check reload
+            if ( !isAttack)
+            {
+                isSpawn = false;
+                Attack();
+                AttackDetailing();
+                isAttack = true;
+                reloadTimer = reloadTime;
+                timerAttack = durationAttack;
+            }
         }
-        else if (isAttack)
+        else
         {
-            Destroy(attackContinou);
+            if (attackContinou != null)
+            {
+                Destroy(attackContinou);
+                attackContinou = null;
+            }
+
+            if (isAttack)
+            {
+                isAttack = false;
+                timerAttack = 0;
+            }
+
+            if (warningObject != null)
+            {
+                Destroy(warningObject);
+                warningObject = null;
+            }
         }
-        //Check reload
-        if (reloadTimer <= 0)
-        {
-            isSpawn = false;
-            Attack();
-            AttackDetailing();
-            isAttack = true;
-            reloadTimer = reloadTime;
-            timerAttack = durationAttack;
-        }
-        else reloadTimer -= Time.deltaTime;
 
         // SpawnEffect
-        if (reloadTimer <= 1f && reloadTimer > 0f && !isSpawn)
+        if (flagAttack && reloadTimer <= 1f && reloadTimer > 0f && !isSpawn)
         {
             StartCoroutine(SpawnEffect());
         }
+
+        if (reloadTimer > 0)
+            reloadTimer -= Time.deltaTime;
 
         if (isMoveEnemy)
         {
@@ -130,6 +174,7 @@ public class Enemy : MonoBehaviour
     void AttackDetailing()
     {
         attackContinou = Instantiate(attackMesh, new Vector3(transform.position.x, transform.position.y, transform.position.z - 12), Quaternion.Euler(90, 0, 0), transform);
+        attackContinou.GetComponent<SwitchColor>().gc = gc;
     }
 
     // SpawnEffect
@@ -143,6 +188,7 @@ public class Enemy : MonoBehaviour
             Quaternion.Euler(90, 0, 0),
             transform
         );
+        warningObject.GetComponent<SwitchColor>().gc = gc;
 
         yield return new WaitForSeconds(0.3f);
 
@@ -156,25 +202,41 @@ public class Enemy : MonoBehaviour
         {
             Vector3 direction = Vector3.up;
             Vector3 position = transform.position;
-            position.y = Mathf.Clamp(transform.position.y, 1.38f * -2, 1.38f * 2);
-            if (position.y == 1.38f * 2) speed = -speed;
-            if (position.y == 1.38f * -2) speed = -speed;
+
+            if (position.y >= 1.38f * 2 && speed > 0)
+                speed = -speed;
+
+            if (position.y <= 1.38f * -2 && speed < 0)
+                speed = -speed;
+
             Vector3 movePosition = direction * speed * Time.deltaTime;
             position += movePosition;
+            position.y = Mathf.Clamp(position.y, -1.38f * 2, 1.38f * 2);
             transform.position = position;
         }
         else
         {
             Vector3 direction = Vector3.left;
             Vector3 position = transform.position;
-            position.y = Mathf.Clamp(transform.position.y, 1.38f * -2, 1.38f * 2);
-            if (position.x >= 2.46 * 2) speed = -speed;
-            if (position.x <= 2.46f * -2) speed = -speed;
+
+            position.y = Mathf.Clamp(position.y, 1.38f * -2, 1.38f * 2);
+
+            if (position.x >= 2.46f * 2 && speed < 0)
+                speed = -speed;
+
+            if (position.x <= 2.46f * -2 && speed > 0)
+                speed = -speed;
+
             Vector3 movePosition = direction * speed * Time.deltaTime;
-            transform.position += movePosition;
-
-
+            position += movePosition;
+            position.x = Mathf.Clamp(position.x, -2.46f * 2, 2.46f * 2);
+            transform.position = position;
         }
+    }
+
+    void Initilize(GameController GC)
+    {
+        gc = GC;
     }
 }
 
