@@ -15,4 +15,9 @@ public class barrierMovement : MonoBehaviour
         Vector3 direction = new Vector3(0, 0, speed);
         transform.position -= direction * Time.deltaTime;
     }
+
+    public void ChangeSpeed(float newSpeed)
+    {
+        speed = newSpeed;
+    }
 }

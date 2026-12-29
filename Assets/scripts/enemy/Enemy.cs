@@ -59,7 +59,6 @@ public class Enemy : MonoBehaviour
 
         seedX = Random.Range(0f, 100f);
         seedY = Random.Range(0f, 100f);
-        Debug.Log($"{seedX}{seedY}");
     }
 
     void Update()
@@ -67,8 +66,11 @@ public class Enemy : MonoBehaviour
         flagAttack = gc.world == world ? true : false;
 
         //HP check
-        if (hp <= 0) Die();
-
+        if (hp <= 0)
+        {
+            gc.PointsIncrease(100);
+            Die();
+        }
         //Time attack
         if (flagAttack)
         {
@@ -80,13 +82,16 @@ public class Enemy : MonoBehaviour
             else if (isAttack)
             {
                 if (attackContinou != null)
+                {
                     Destroy(attackContinou);
+                    attackContinou = null;
+                }
 
                 isAttack = false;
             }
 
             //Check reload
-            if ( !isAttack)
+            if (!isAttack && reloadTimer <= 0)
             {
                 isSpawn = false;
                 Attack();
@@ -173,7 +178,7 @@ public class Enemy : MonoBehaviour
     }
     void AttackDetailing()
     {
-        attackContinou = Instantiate(attackMesh, new Vector3(transform.position.x, transform.position.y, transform.position.z - 12), Quaternion.Euler(90, 0, 0), transform);
+        attackContinou = Instantiate(attackMesh, new Vector3(transform.position.x, transform.position.y, transform.localPosition.z - 16), Quaternion.Euler(0, 0, 0), transform);
         attackContinou.GetComponent<SwitchColor>().gc = gc;
     }
 
@@ -184,8 +189,8 @@ public class Enemy : MonoBehaviour
 
         warningObject = Instantiate(
             attackMesh,
-            new Vector3(transform.position.x, transform.position.y, transform.position.z - 12),
-            Quaternion.Euler(90, 0, 0),
+            new Vector3(transform.position.x, transform.position.y, transform.position.z - 16),
+            Quaternion.Euler(0, 0, 0),
             transform
         );
         warningObject.GetComponent<SwitchColor>().gc = gc;

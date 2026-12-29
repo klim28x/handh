@@ -97,17 +97,22 @@ public class SwitchColor : MonoBehaviour
         }
         if (CompareTag("Laser"))
         {
-            if (gc.world == World.Hell)
+            
+            if (gc.world == World.Hell && !gameObject.name.StartsWith("laserVert"))
             {
                 ColorUtility.TryParseHtmlString("#BC2218", out Color color);
-                Renderer obj = GetComponent<Renderer>();
+                Transform beam = transform.Find("beam");
+                ParticleSystemRenderer obj = beam.GetComponent<ParticleSystemRenderer>();
                 obj.material.SetColor("_EmissionColor", color);
+                
             }
             else
             {
                 ColorUtility.TryParseHtmlString("#147CB4", out Color color);
-                Renderer obj = GetComponent<Renderer>();
-                obj.material.SetColor("_BaseColor", color);
+                Transform beam = transform.Find("beam");
+                ParticleSystemRenderer obj = beam.GetComponent<ParticleSystemRenderer>();
+                if(gameObject.name.StartsWith("laserVert")) obj.material.SetColor("_EmissionColor", color * 5f);
+                else obj.material.SetColor("_EmissionColor", color);
             }
         }
     }

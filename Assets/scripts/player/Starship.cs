@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Starship : MonoBehaviour
 {
@@ -7,10 +8,13 @@ public class Starship : MonoBehaviour
     public float speed = 5f;
     public float durationResistance = 2;
     public GameController gc;
+    public Image hpBar;
+
     [Header("GUN")]
     public float damage;
     public float reload;
     public float speedBullet;
+
     [Header ("DASH")]
     public float dashSpeedMultiple = 2f;
     public float nowDashSpeedMultiple = 2f;
@@ -35,6 +39,8 @@ public class Starship : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        hpBar.fillAmount = HP / maxHP;
+
         world = gc.world;
 
         if (timerResistance >= 0) timerResistance -= Time.deltaTime;

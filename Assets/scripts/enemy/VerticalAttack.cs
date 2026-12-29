@@ -26,13 +26,15 @@ public class VerticalAttack : MonoBehaviour
 
     void Start()
     {
+        world = World.Heaven;
         reloadTimer = reload;
         GeneratePos();
     }
 
     void Update()
     {
-        reloadTimer -= Time.deltaTime;
+        //if (ship.GetComponent<Starship>().world == World.Heaven)
+            reloadTimer -= Time.deltaTime;
 
    
         if (reloadTimer <= 1f && reloadTimer > 0f && !isSpawn)
@@ -40,7 +42,7 @@ public class VerticalAttack : MonoBehaviour
             StartCoroutine(SpawnEffect());
         }
 
-        if (reloadTimer <= 0f)
+        if (reloadTimer <= 0f && !isAttack)
         {
             StartAttack();
         }
@@ -72,12 +74,12 @@ public class VerticalAttack : MonoBehaviour
     void StartAttack()
     {
         
-        world = ship.GetComponent<Starship>().world;
+        
         Attack();
         attackObject = Instantiate(
             attack,
             new Vector3(-5, pos, 0),
-            Quaternion.Euler(0, 0, 90)
+            Quaternion.Euler(0, 0, 0)
         );
         attackObject.GetComponent<SwitchColor>().gc = gc;
     
@@ -124,7 +126,7 @@ public class VerticalAttack : MonoBehaviour
         warningObject = Instantiate(
             attack,
             new Vector3(-5, pos, 0),
-            Quaternion.Euler(0, 0, 90)
+            Quaternion.Euler(0, 0, 0)
         );
         warningObject.GetComponent<SwitchColor>().gc = gc;
     

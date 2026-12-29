@@ -12297,10 +12297,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHp: 30
   speed: 2
-  attackMesh: {fileID: 2994738633063028738, guid: 5d5b928ecbf27b54da6cb384eef87f1d, type: 3}
+  attackMesh: {fileID: 5757592893864845500, guid: 8d8b557048c2fc545a88a655afb6cbf0, type: 3}
   damage: 5
   durationAttack: 100000
-  reloadTime: 10000
+  reloadTime: 1
   world: 0
   gc: {fileID: 0}
   freqency: 0.4
